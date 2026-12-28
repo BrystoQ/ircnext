@@ -16,6 +16,11 @@ Ce projet suit le [versionnage sémantique](https://semver.org/lang/fr/). Le for
 
 - Fermer la fenêtre quitte désormais proprement : `QUIT` est envoyé aux réseaux, comme avec le raccourci Quitter.
 
+### Sécurité
+
+- Les connexions chiffrées (vers les réseaux IRC et pour la vérification des mises à jour) utilisent désormais un échange de clés post-quantique quand le serveur le permet, ce qui protège les échanges d'aujourd'hui contre un déchiffrement par de futurs ordinateurs quantiques.
+- Dépendances mises à jour, ce qui corrige six failles connues dans des bibliothèques utilisées par ircnext, dont une où une réponse malformée pouvait faire planter la vérification des mises à jour.
+
 ## [0.4.0] - 2026-11-04
 
 ### Ajouté
