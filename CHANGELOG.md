@@ -16,6 +16,11 @@ This project follows [semantic versioning](https://semver.org). The format is ba
 
 - Closing the window now quits properly: `QUIT` is sent to the networks, as with the Quit shortcut.
 
+### Security
+
+- Encrypted connections (to IRC networks and for the update check) now use post-quantum key exchange where the server supports it, which protects today's traffic against decryption by future quantum computers.
+- Updated dependencies, which fixes six known flaws in libraries ircnext uses, including one where a malformed reply could crash the update check.
+
 ## [0.4.0] - 2026-11-04
 
 ### Added

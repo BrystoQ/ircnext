@@ -107,7 +107,7 @@ pub async fn open(config: &Config) -> io::Result<(Box<dyn Stream>, Option<PeerCe
 }
 
 fn provider() -> Arc<CryptoProvider> {
-    Arc::new(crypto::ring::default_provider())
+    Arc::new(crypto::aws_lc_rs::default_provider())
 }
 
 /// TLS configuration without a client certificate. The verified one is
@@ -126,7 +126,7 @@ fn tls_config(pin: Option<&str>) -> Arc<ClientConfig> {
 fn builder(pin: Option<&str>) -> ConfigBuilder<ClientConfig, WantsClientCert> {
     let builder = ClientConfig::builder_with_provider(provider())
         .with_safe_default_protocol_versions()
-        .expect("the ring provider supports the default versions");
+        .expect("the aws-lc-rs provider supports the default versions");
     if let Some(pin) = pin {
         builder
             .dangerous()
