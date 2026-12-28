@@ -86,7 +86,7 @@ impl Transfer {
     pub fn speed(&self, now: Instant) -> Option<u64> {
         let elapsed = now.duration_since(self.started?).as_secs_f64();
         #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss, clippy::cast_precision_loss)]
-        (elapsed > 0.5).then(|| (self.done as f64 / elapsed) as u64)
+        (elapsed > 0.5).then_some((self.done as f64 / elapsed) as u64)
     }
 
     /// Whether this transfer answers `dcc` from `nick` (same file and port
